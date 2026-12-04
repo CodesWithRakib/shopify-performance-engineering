@@ -1,0 +1,12 @@
+{
+  "files.associations": {
+    "*.liquid": "liquid"
+  },
+  "editor.formatOnSave": false,
+  "[liquid]": {
+    "editor.defaultFormatter": "Shopify.theme-check-vscode"
+  },
+  "search.exclude": {
+    "**/node_modules": true
+  }
+}

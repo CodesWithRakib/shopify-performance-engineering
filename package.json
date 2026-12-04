@@ -1,0 +1,20 @@
+{
+  "name": "shopify-performance-engineering",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A structured Shopify theme development and Core Web Vitals learning laboratory.",
+  "packageManager": "pnpm@12.4.2",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "cli:version": "shopify version",
+    "theme:dev": "shopify theme dev --path theme/dawn-learning",
+    "theme:check": "shopify theme check --path theme/dawn-learning",
+    "theme:check:all": "shopify theme check --path theme/dawn-learning --config theme-check:all",
+    "theme:package": "shopify theme package --path theme/dawn-learning"
+  },
+  "devDependencies": {
+    "@shopify/cli": "5.2.1"
+  }
+}
