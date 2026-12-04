@@ -28,7 +28,7 @@ The goal is independent capability, not accumulated AI output. By the end of thi
 
 | Area | Status | Notes |
 | --- | --- | --- |
-| Phase 1: Liquid and theme development | In Progress | Environment, Dawn scaffold, and first lab underway |
+| Phase 1: Liquid and theme development | In Progress | Environment, Dawn scaffold, and lab 01 static gate complete; storefront preview blocked |
 | Phase 2: Core Web Vitals | Not Started | Requires a previewable store and baseline page set |
 | Phase 3: Performance audit | Not Started | Depends on Phase 2 measurement discipline |
 | Phase 4: Portfolio projects | Not Started | Depends on Phase 1 output and Phase 2/3 evidence |
@@ -60,12 +60,12 @@ Phase 1 is complete only when all of the following are true:
 | P1-02 | Install and verify Shopify CLI; pin project version | Completed | CLI 5.2.1 verified locally |
 | P1-03 | Research official Liquid, CLI, theme architecture, and Dawn sources | Completed | `docs/references.md` with access date |
 | P1-04 | Scaffold Dawn-based learning theme at a stable tag | Completed | Dawn v16.2.0, commit `5b0862a`; pristine Theme Check baseline captured |
-| P1-05 | Study Liquid syntax, objects, tags, filters, variables, scope | In Progress | `docs/phase-1/liquid-foundations.md`; exercises reviewed |
+| P1-05 | Study Liquid syntax, objects, tags, filters, variables, scope | In Progress | `docs/phase-1/liquid-foundations.md`; exercise and solution notes available |
 | P1-06 | Study layout, JSON templates, sections, blocks, section groups, snippets | In Progress | `docs/phase-1/theme-architecture.md` |
 | P1-07 | Study `settings_schema.json`, section schema, settings data, translations | Not Started | Settings lab and schema notes |
 | P1-08 | Study metafields and metaobjects; test Liquid access safely | Not Started | Metaobject-backed component on dev store |
 | P1-09 | Study Dawn 16.2.0 architecture and conventions | In Progress | `docs/phase-1/dawn-architecture.md` |
-| P1-10 | Build first Liquid lab: product spotlight section and card snippet | In Progress | `sections/learning-product-spotlight.liquid`, `snippets/learning-product-card.liquid` |
+| P1-10 | Build first Liquid lab: product spotlight section and card snippet | Completed | Section and snippet implemented; exercise and worked solution written; 0 new Theme Check issues; runtime acceptance tracked by P1-11/P1-12 |
 | P1-11 | Preview on a development store; fix runtime and visual issues | Blocked | Needs store URL and authorization |
 | P1-12 | Accessibility and responsive review with keyboard, zoom, and screen reader | Blocked | Needs preview; screen reader setup also required |
 | P1-13 | Build a second, more advanced reusable section with app block support | Not Started | New section plus editor test notes |
@@ -346,7 +346,8 @@ Requirements:
 - Cloned Dawn at v16.2.0, commit `5b0862a`, after the CLI's `--latest` incorrectly selected 15.5.0.
 - Ran Theme Check on pristine Dawn: 198 files, 0 errors, 27 warnings; saved JSON evidence.
 - Created the project documentation structure and this roadmap.
-- Built the first Liquid lab and reviewed it with Theme Check.
+- Built the first Liquid lab and its exercise/solution notes.
+- Ran Theme Check after lab 01 and fixed the one new schema error. Result: 200 files, 0 errors, 27 inherited warnings, and no issues in the two learning files.
 
 **What I learned**
 
@@ -355,6 +356,9 @@ Requirements:
 - A JSON template is a section manifest; Liquid logic belongs in sections, snippets, or blocks.
 - Pristine Dawn has inherited Theme Check warnings, so baseline comparison matters.
 - A local checkout needs an exact tag and commit; “latest” tooling output must be verified.
+- Section schema names have a 25-character limit; Theme Check caught a 26-character name that looked harmless.
+- `section.index` is a template position, not proof that an image is the LCP or above the fold. Eager loading remains a hypothesis until a trace supports it.
+- A static pass is necessary but does not validate layout, focus behavior, editor interaction, or image selection.
 
 **Files created or modified**
 
@@ -365,17 +369,21 @@ Requirements:
 - `docs/phase-1/dawn-architecture.md`
 - `docs/phase-1/exercises/01-product-spotlight.md`
 - `docs/phase-1/exercises/01-product-spotlight-solution.md`
+- `docs/templates/audit-finding.md`
+- `docs/templates/performance-experiment.md`
 - `docs/measurement-protocol.md`
 - `theme/dawn-learning/sections/learning-product-spotlight.liquid`
 - `theme/dawn-learning/snippets/learning-product-card.liquid`
 - `evidence/baseline/theme-check-pristine-dawn-16.2.0.json`
+- `evidence/lab-01/theme-check-lab-01.json`
+- `evidence/lab-01/README.md`
 
 **Tests and verification**
 
 - `pnpm install`: pass.
 - `shopify version`: 5.2.1.
 - `shopify theme check` on pristine Dawn: 0 errors, 27 warnings.
-- `shopify theme check` after lab 01: recorded at the end of the session.
+- `shopify theme check` after lab 01: 200 files inspected, 0 errors, 27 warnings. The 27-warning set matches the pristine Dawn baseline; both learning files have 0 issues. Raw JSON saved in `evidence/lab-01/theme-check-lab-01.json`.
 - Dev-store preview: not run, blocked on access.
 
 **Remaining limitations**

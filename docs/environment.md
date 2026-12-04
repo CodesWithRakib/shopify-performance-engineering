@@ -145,6 +145,7 @@ Do not run `theme push --live` or `theme publish` in this learning project witho
 | 2026-12-04 | `pnpm exec shopify version` | 5.2.1 |
 | 2026-12-04 | Dawn checkout | v16.2.0, commit verified |
 | 2026-12-04 | `shopify theme check` on pristine Dawn | 198 files, 0 errors, 27 warnings |
+| 2026-12-04 | `shopify theme check` after lab 01 | 200 files, 0 errors, 27 warnings; 0 issues in lab files |
 | 2026-12-04 | Shopify Liquid VS Code extension | 3.12.1 installed |
 | 2026-12-04 | Live store preview | not run — no authorization |
 

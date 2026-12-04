@@ -20,7 +20,7 @@ This repository is not a collection of copied snippets. It is a working record o
 | Official documentation baseline | Complete | [Reference index](docs/references.md) |
 | Shopify CLI 5.2.1, pinned locally | Complete | `pnpm cli:version` |
 | Dawn 16.2.0 local theme | Complete | `theme/dawn-learning` |
-| First Liquid lab | In progress | `docs/phase-1/exercises/01-product-spotlight.md` |
+| First Liquid lab | Source and static checks complete; preview blocked | [Exercise](docs/phase-1/exercises/01-product-spotlight.md), [worked solution](docs/phase-1/exercises/01-product-spotlight-solution.md), [Theme Check evidence](evidence/lab-01/theme-check-lab-01.json) |
 | Development-store preview | Blocked | Store URL and authorization not provided |
 | Core Web Vitals measurements | Blocked | Requires a previewable storefront |
 
@@ -46,7 +46,8 @@ No performance result in this repository is invented, estimated, or presented as
 │       ├── audit-finding.md
 │       └── performance-experiment.md
 ├── evidence/
-│   └── baseline/                      # pristine tool output before customization
+│   ├── baseline/                      # pristine tool output before customization
+│   └── lab-01/                        # Theme Check result after the first lab
 ├── theme/
 │   └── dawn-learning/                 # Dawn 16.2.0 baseline plus custom labs
 ├── package.json                       # project-local, pinned Shopify CLI
@@ -72,7 +73,7 @@ pnpm cli:version
 pnpm theme:check
 ```
 
-`theme:check` currently reports inherited warnings in the pristine Dawn baseline. Read the baseline before treating them as mistakes introduced by this project.
+`theme:check` currently inspects 200 files and reports **0 errors and 27 warnings**. All 27 warnings are inherited from pristine Dawn 16.2.0; the two lab files add none. Read [the baseline evidence](evidence/baseline/theme-check-pristine-dawn-16.2.0.json) before treating an inherited warning as a project defect.
 
 To preview with a development store, authenticate only when you are ready:
 
