@@ -99,4 +99,4 @@ Read [docs/learning-roadmap.md](docs/learning-roadmap.md) for the full four-phas
 
 ## Safety boundary
 
-This repository does not contain store credentials. Theme commands that require authentication have not been run. No Shopify store has been modified.
+This repository does not contain store credentials. Theme commands that require authentication have not been run. No Shopify store has been Developer Md. rakib islam
